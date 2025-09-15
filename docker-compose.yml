@@ -1,0 +1,33 @@
+version: '3.8'
+
+services:
+  marketplace-ai:
+    build: .
+    ports:
+      - "8000:8000"  # FastAPI
+      - "8501:8501"  # Streamlit
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - EBAY_API_KEY=${EBAY_API_KEY}
+      - FACEBOOK_MARKETPLACE_API_KEY=${FACEBOOK_MARKETPLACE_API_KEY}
+      - GOOGLE_MAPS_API_KEY=${GOOGLE_MAPS_API_KEY}
+      - DATABASE_URL=sqlite:///./data/marketplace_ai.db
+      - REDIS_URL=redis://redis:6379
+      - DEBUG=True
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+    depends_on:
+      - redis
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    restart: unless-stopped
+
+volumes:
+  redis_data:
