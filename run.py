@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+
 """
 Marketplace AI Agent - Main entry point
 """
